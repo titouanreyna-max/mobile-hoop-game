@@ -21,6 +21,10 @@ Le jeu fonctionne aussi à la souris sur ordinateur.
 
 ## Lancer localement
 
+### Aperçu sans installation
+
+Télécharge `preview.html`, puis double-clique dessus. Cette version autonome contient le code, les styles et l’icône dans un seul fichier. Elle fonctionne dans Firefox ou Chrome **sans Python, sans Git et sans serveur local**.
+
 ### Sur Windows
 
 Double-clique sur `jouer.bat` dans le dossier du jeu. Le lanceur démarre le serveur dans le bon dossier et ouvre automatiquement [la bêta locale](http://127.0.0.1:8083). Laisse la fenêtre ouverte pendant la partie et appuie sur **Ctrl + C** pour arrêter le serveur.
@@ -42,13 +46,16 @@ Avec Node.js 18 ou plus récent :
 ```bash
 npm test
 npm run check
+npm run build:preview
 ```
 
 ## Structure
 
+- `preview.html` : version autonome à ouvrir directement dans un navigateur.
 - `index.html` : interface et écrans de jeu.
 - `styles.css` : mise en page mobile.
 - `jouer.bat` : lanceur Windows automatique.
+- `scripts/build-preview.mjs` : génération du fichier autonome.
 - `src/logic.js` : physique, détection des paniers et calcul du score.
 - `src/game.js` : rendu Canvas, contrôles tactiles et boucle de jeu.
 - `tests/logic.test.js` : tests unitaires de la logique.
