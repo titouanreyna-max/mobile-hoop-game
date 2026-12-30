@@ -5,7 +5,7 @@
 ## Contrôles
 
 1. Touche le ballon.
-2. Glisse vers le panier pour régler la direction et la puissance.
+2. Glisse depuis le ballon vers le panier pour régler la direction et la puissance.
 3. Relâche pour tirer.
 
 Le jeu fonctionne aussi à la souris sur ordinateur.
@@ -20,6 +20,12 @@ Le jeu fonctionne aussi à la souris sur ordinateur.
 - Manifeste web pour une expérience plein écran sur mobile.
 
 ## Lancer localement
+
+### Sur Windows
+
+Double-clique sur `jouer.bat` dans le dossier du jeu. Le lanceur démarre le serveur dans le bon dossier et ouvre automatiquement [la bêta locale](http://127.0.0.1:8083). Laisse la fenêtre ouverte pendant la partie et appuie sur **Ctrl + C** pour arrêter le serveur.
+
+### Avec Python
 
 Aucun build ni installation de dépendances n’est nécessaire. Avec Python 3 :
 
@@ -42,6 +48,7 @@ npm run check
 
 - `index.html` : interface et écrans de jeu.
 - `styles.css` : mise en page mobile.
+- `jouer.bat` : lanceur Windows automatique.
 - `src/logic.js` : physique, détection des paniers et calcul du score.
 - `src/game.js` : rendu Canvas, contrôles tactiles et boucle de jeu.
 - `tests/logic.test.js` : tests unitaires de la logique.
