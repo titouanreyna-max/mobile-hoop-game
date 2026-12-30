@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#111a33" />
+    <meta name="description" content="Hoop Rush, un jeu de basket arcade à jouer au doigt sur mobile." />
+    <title>Hoop Rush — Basket mobile</title>
+    <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="game-shell">
+      <header class="hud" aria-label="Statistiques de la partie">
+        <div class="hud-item">
+          <span>Score</span>
+          <strong id="score">0</strong>
+        </div>
+        <div class="hud-item">
+          <span>Record</span>
+          <strong id="best">0</strong>
+        </div>
+        <div class="hud-item">
+          <span>Niveau</span>
+          <strong id="level">1</strong>
+        </div>
+        <div class="hud-item">
+          <span>Ballons</span>
+          <strong id="lives">3</strong>
+        </div>
+        <button id="sound-toggle" class="icon-button" type="button" aria-label="Couper le son" aria-pressed="true">🔊</button>
+      </header>
+
+      <section class="canvas-wrap" aria-label="Zone de jeu">
+        <canvas id="game" width="540" height="960" role="img" aria-label="Terrain de basket. Glisse depuis le ballon vers le panier puis relâche pour tirer.">
+          Ton navigateur ne prend pas en charge Canvas.
+        </canvas>
+        <div id="message" class="message" aria-live="polite"></div>
+
+        <div id="start-overlay" class="overlay">
+          <div class="panel">
+            <p class="eyebrow">Basket arcade mobile</p>
+            <h1>HOOP<br /><span>RUSH</span></h1>
+            <p>Enchaîne les paniers, réussis des swishs et affronte des paniers de plus en plus rapides.</p>
+            <button id="start-button" class="primary-button" type="button">Jouer</button>
+            <p class="tip">3 ballons · 1 doigt · beaucoup de style</p>
+          </div>
+        </div>
+
+        <div id="gameover-overlay" class="overlay hidden">
+          <div class="panel">
+            <p class="eyebrow">Partie terminée</p>
+            <h2>Ton score</h2>
+            <p id="final-score" class="final-score">0</p>
+            <p>Record : <strong id="final-best">0</strong></p>
+            <button id="replay-button" class="primary-button" type="button">Rejouer</button>
+          </div>
+        </div>
+      </section>
+
+      <p class="instructions">Touche le ballon, glisse vers le panier, puis relâche pour tirer.</p>
+    </main>
+    <script type="module" src="./src/game.js"></script>
+  </body>
+</html>
